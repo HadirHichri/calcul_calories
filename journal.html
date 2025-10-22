@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CalcuCal — Journal alimentaire</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <h1 class="logo">CalcuCal</h1>
+      <nav class="nav">
+        <a href="inex.html" class="nav-link">Accueil</a>
+        <a href="calcul.html" class="nav-link">Calculateur</a>
+        <a href="journal.html" class="nav-link active">Journal alimentaire</a>
+        <a href="about.html" class="nav-link">À propos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-card">
+    <h2>Journal alimentaire</h2>
+
+    <div class="journal-grid">
+      <form id="entryForm" class="entry-form" autocomplete="off">
+        <h3>Ajouter / Éditer une entrée</h3>
+
+        <label>Nom du repas
+          <input id="foodName" type="text" maxlength="100" required />
+        </label>
+
+        <label>Calories (kcal)
+          <input id="foodCals" type="number" min="0" step="1" required />
+        </label>
+
+        <label>Protéines (g)
+          <input id="foodProtein" type="number" min="0" step="0.1" />
+        </label>
+
+        <label>Lipides (g)
+          <input id="foodFat" type="number" min="0" step="0.1" />
+        </label>
+
+        <label>Glucides (g)
+          <input id="foodCarbs" type="number" min="0" step="0.1" />
+        </label>
+
+        <label>Date
+          <input id="foodDate" type="date" required />
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Enregistrer</button>
+          <button type="button" id="clearForm" class="btn secondary">Annuler</button>
+        </div>
+      </form>
+
+      <section class="journal-visual">
+        <div class="journal-controls">
+          <div>
+            <label>Filtrer par date
+              <input id="filterDate" type="date" />
+            </label>
+            <button id="filterBtn" class="btn outline">Filtrer</button>
+            <button id="clearFilterBtn" class="btn secondary">Effacer filtre</button>
+          </div>
+
+          <div class="export-row">
+            <button id="exportCsv" class="btn outline">Exporter CSV</button>
+            <button id="clearAll" class="btn secondary">Supprimer tout</button>
+          </div>
+        </div>
+
+        <div class="totals">
+          <div class="total-card">
+            <h4>Calories totales (sélection)</h4>
+            <div id="totalCals">0 kcal</div>
+          </div>
+          <div class="total-card">
+            <h4>Protéines totales</h4>
+            <div id="totalProtein">0 g</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="calChart" height="140"></canvas>
+        </div>
+
+        <div class="entries-list" id="entriesList" aria-live="polite">
+          <!-- listée par JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© 2025 CalcuCal — Données stockées localement.</small>
+    </div>
+  </footer>
+
+  <script src="journal.js"></script>
+</body>
+</html>

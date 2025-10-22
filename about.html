@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CalcuCal — À propos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <h1 class="logo">CalcuCal</h1>
+      <nav class="nav">
+        <a href="inex.html" class="nav-link">Accueil</a>
+        <a href="calcul.html" class="nav-link">Calculateur</a>
+        <a href="journal.html" class="nav-link">Journal alimentaire</a>
+        <a href="about.html" class="nav-link active">À propos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-card">
+    <h2>À propos</h2>
+    <p>
+      CalcuCal est un projet éducatif montrant comment estimer les besoins caloriques et suivre la consommation.
+      Il utilise la formule <strong>Mifflin-St Jeor</strong> pour estimer le BMR.
+    </p>
+
+    <pre class="formula">
+Pour les hommes : BMR = 10 × poids(kg) + 6.25 × taille(cm) − 5 × âge + 5
+Pour les femmes : BMR = 10 × poids(kg) + 6.25 × taille(cm) − 5 × âge − 161
+    </pre>
+
+    <p>
+      Journal alimentaire : stocké localement dans ton navigateur (IndexedDB). Tu peux exporter/éditer/supprimer les entrées.
+    </p>
+
+    <p><em>Disclaimer :</em> outil informatif — ne remplace pas un avis médical professionnel.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© 2025 CalcuCal</small>
+    </div>
+  </footer>
+</body>
+</html>
